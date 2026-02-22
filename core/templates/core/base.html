@@ -1,0 +1,130 @@
+{% load static tailwind_tags %}
+<!doctype html>
+<html lang="en" class="bg-white">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Todo App{% endblock %}</title>
+    {% tailwind_css %}
+  </head>
+  <body class="bg-white text-black min-h-screen">
+    <nav class="bg-amber-700 shadow-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16 items-center">
+          <!-- Logo -->
+          <div class="flex-shrink-0">
+            <a
+              href="{% url 'home' %}"
+              class="text-white text-xl font-bold tracking-wide"
+            >
+              Task Manager
+            </a>
+          </div>
+
+          <!-- Desktop Links -->
+          <div class="hidden md:flex items-center space-x-6">
+            <a
+              href="{% url 'home' %}"
+              class="text-white hover:text-amber-200 transition"
+            >
+              Home
+            </a>
+
+            <a
+              href="{% url 'core:tasks' %}"
+              class="text-white hover:text-amber-200 transition"
+            >
+              Tasks
+            </a>
+
+            {% if user.is_authenticated %}
+
+            <a
+              href="{% url 'core:create-task' %}"
+              class="bg-white text-amber-700 px-4 py-2 rounded-lg font-semibold hover:bg-gray-100 transition"
+            >
+              + Add Task
+            </a>
+
+            <form method="post" action="{% url 'users:logout' %}">
+              {% csrf_token %}
+              <button
+                type="submit"
+                class="text-white hover:text-red-200 transition"
+              >
+                Logout
+              </button>
+            </form>
+
+            {% else %}
+
+            <a
+              href="{% url 'users:login' %}"
+              class="text-white hover:text-amber-200 transition"
+            >
+              Login
+            </a>
+
+            <a
+              href="{% url 'users:register' %}"
+              class="bg-white text-amber-700 px-4 py-2 rounded-lg font-semibold hover:bg-gray-100 transition"
+            >
+              Register
+            </a>
+
+            {% endif %}
+          </div>
+
+          <!-- Mobile Menu Button -->
+          <div class="md:hidden">
+            <button id="menu-btn" class="text-white focus:outline-none">
+              ☰
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden md:hidden px-4 pb-4 bg-amber-600">
+        <a href="{% url 'home' %}" class="block py-2 text-white"> Home </a>
+
+        <a href="{% url 'core:tasks' %}" class="block py-2 text-white">
+          Tasks
+        </a>
+
+        {% if user.is_authenticated %}
+        <a href="{% url 'core:create-task' %}" class="block py-2 text-white">
+          Add Task
+        </a>
+
+        <form method="post" action="{% url 'users:logout' %}">
+          {% csrf_token %}
+          <button type="submit" class="block py-2 text-white">Logout</button>
+        </form>
+        {% else %}
+        <a href="{% url 'users:login' %}" class="block py-2 text-white">
+          Login
+        </a>
+        <a href="{% url 'users:register' %}" class="block py-2 text-white">
+          Register
+        </a>
+        {% endif %}
+      </div>
+    </nav>
+
+    <script>
+      const btn = document.getElementById("menu-btn");
+      const menu = document.getElementById("mobile-menu");
+
+      btn.addEventListener("click", () => {
+        menu.classList.toggle("hidden");
+      });
+    </script>
+
+    <div class="min-h-screen bg-white">
+      <div class="container mx-auto p-6">
+        {% block content %} {% endblock %}
+      </div>
+    </div>
+  </body>
+</html>
